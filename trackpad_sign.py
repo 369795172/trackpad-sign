@@ -6,7 +6,7 @@ trackpad_sign.py — 把 MacBook 触摸板当绝对坐标签名板（Wacom 式�
 用法:
     python3 trackpad_sign.py             # 启动守护进程 + 自动打开浏览器
     python3 trackpad_sign.py --no-open   # 不自动开浏览器
-    python3 trackpad_sign.py --port 8790  # 换端口（默认 8766）
+    python3 trackpad_sign.py --port 8791  # 换端口（默认 8790）
 
 原理:
     dlopen 私有框架 MultitouchSupport，注册 MTRegisterContactFrameCallback，
@@ -449,7 +449,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     global HELLO
     ap = argparse.ArgumentParser(description="触摸板绝对坐标签名板守护进程")
-    ap.add_argument("--port", type=int, default=8766)
+    ap.add_argument("--port", type=int, default=8790)
     ap.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
     ap.add_argument("--aspect", default=None, help="板面物理纵横比 W:H（毫米），如 160:105；缺省用探测值或 121.9:74.1")
     ap.add_argument("--firm", type=float, default=1.4, help="重按开关阈值：接触面积 ≥ 此值视为重按（页面压力读数可校准）")

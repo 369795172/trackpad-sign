@@ -35,7 +35,7 @@ Most "sign with your trackpad" tutorials and web pads just move the system curso
 python3 trackpad_sign.py
 ```
 
-Opens `http://127.0.0.1:8766/` automatically.
+Opens `http://127.0.0.1:8790/` automatically.
 
 1. Press **Space** (or click 「开始书写」) — the status chip turns green
 2. Sign with one finger anywhere on the trackpad surface; lift between strokes
@@ -46,12 +46,12 @@ Options:
 
 | Flag | Meaning |
 |---|---|
-| `--port N` | HTTP port (default 8766) |
+| `--port N` | HTTP port (default 8790) |
 | `--aspect W:H` | physical trackpad aspect in mm, e.g. `160:105`, for an undistorted canvas |
 | `--firm T` | fallback arm/disarm threshold on contact area (default 1.4) |
 | `--no-open` | don't auto-open the browser |
 
-Hands-free check without touching the pad: `curl http://127.0.0.1:8766/selftest` injects one synthetic stroke through the full pipeline (daemon → SSE → canvas).
+Hands-free check without touching the pad: `curl http://127.0.0.1:8790/selftest` injects one synthetic stroke through the full pipeline (daemon → SSE → canvas).
 
 ### Trackpad click as an extra switch
 
